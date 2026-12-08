@@ -1,0 +1,10 @@
+file_name,vendor,invoice_number,invoice_date,po_number,total_amount,duplicate,risk_score,risk_status,reasons,date_processed,gstin,gstin_format,due_date,currency,subtotal,cgst,sgst,igst,total_tax,po_status
+dl.pdf,"9/4/26, 12:47 AM di - Colab",,,rt,,No,50,Medium Risk,Purchase Order not found; Missing invoice number; Missing invoice date; Missing total amount,2026-11-24 15:39:17,,,,,,,,,,
+dl.pdf,"9/4/26, 12:47 AM di - Colab",,,rt,,No,50,Medium Risk,Purchase Order not found; Missing invoice number; Missing invoice date; Missing total amount,2026-11-24 15:39:25,,,,,,,,,,
+INTERSHIP-REPORT.pdf,INTERNSHIP REPORT,,,RT,,No,50,Medium Risk,Purchase Order not found; Missing invoice number; Missing invoice date; Missing total amount,2026-11-24 15:40:37,,,,,,,,,,
+02_amount_mismatch_invoice.pdf,Bright Office Mart,BOM-204,21/11/2026,PO-5002,14160.0,No,35,Medium Risk,Purchase order not found,2026-11-24 23:00:05,29FGHIJ5678K1Z2,Valid format,,INR,12000.0,1080.0,1080.0,0.0,0.0,Not found
+01_clean_gst_invoice.pdf,ABC Supplies,INV-1001,20/11/2026,PO-5001,11800.0,No,35,Medium Risk,Purchase order not found,2026-11-24 23:00:48,29ABCDE1234F1Z5,Valid format,20/12/2026,INR,10000.0,900.0,900.0,0.0,0.0,Not found
+03_incomplete_invoice.pdf,Northstar Stationery,NS-77,22/11/2026,,1000.0,No,20,Low Risk,PO number is missing; Missing gstin; Missing po number,2026-11-24 23:01:21,,Not provided or invalid,,INR,0.0,0.0,0.0,0.0,0.0,Not checked
+04_po_not_found_invoice.pdf,Metro Tech Traders,MTT-900,23/11/2026,PO-9999,2360.0,No,35,Medium Risk,Purchase order not found,2026-11-24 23:01:41,29LMNOP1234Q1Z6,Valid format,,INR,2000.0,180.0,180.0,0.0,0.0,Not found
+01_clean_gst_invoice.pdf,ABC Supplies,INV-1001,20/11/2026,PO-5001,11800.0,No,35,Medium Risk,Purchase order not found,2026-11-26 20:01:16,29ABCDE1234F1Z5,Valid format,20/12/2026,INR,10000.0,900.0,900.0,0.0,0.0,Not found
+sample_indian_gst_invoice.pdf,ABC TECHNOLOGIES PVT. LTD.,ABC/2026-27/0148,,rt,0.0,No,45,Medium Risk,Purchase order not found; Missing invoice date; Missing total amount,2026-11-26 20:24:58,27ABCDE1234F1Z5,Valid format,,INR,0.0,0.0,0.0,0.0,0.0,Not found

@@ -1,0 +1,18 @@
+# Verification log
+
+Record actual results after running each test. Do not mark a test as passed unless you personally ran it and compared the extracted values with the source invoice.
+
+| Test invoice | Scenario | Expected review outcome | Actual result / notes | Verified against original? |
+|---|---|---|---|---|
+| 01_clean_gst_invoice.pdf | Complete invoice | Low only if all fields and arithmetic are correct | Pending local run | No |
+| 02_amount_mismatch_invoice.pdf | Total does not reconcile | High | Pending local run | No |
+| 03_incomplete_invoice.pdf | Missing key field | High or Medium depending on field | Pending local run | No |
+| 04_po_not_found_invoice.pdf | PO unavailable | Medium pending human check | Pending local run | No |
+| 05_scanned_style_invoice.png | Scanned image | Extract then manually verify; uncertainty should be reviewed | Pending local run | No |
+| 06_image_invoice_missing_po.png | Image without PO | Medium pending human check | Pending local run | No |
+
+## How to verify
+1. Open each original file and note vendor, invoice number, dates, PO, subtotal, tax and total.
+2. Upload it in the app and compare each extracted value with the original.
+3. Record OCR mistakes, missing fields and incorrect risk decisions in the table.
+4. Run `python -m unittest discover -s tests -v` and record the actual result.

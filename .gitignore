@@ -1,0 +1,29 @@
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Private database and uploaded documents
+database/*.sqlite3
+database/*.db
+secure_uploads/
+uploads/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# IDE files
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

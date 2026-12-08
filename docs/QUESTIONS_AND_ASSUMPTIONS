@@ -1,0 +1,21 @@
+# Questions and assumptions
+
+## Questions for the council
+- Which invoice formats, languages and currencies must be supported?
+- Is there an authoritative supplier register and purchase-order system to compare against?
+- What tolerance is allowed for tax/rounding differences?
+- How should duplicates be identified when invoice numbers are missing or reused?
+- Who may review, amend and approve an invoice?
+- What are the retention, encryption, access-control and audit requirements?
+- Are external OCR or AI services permitted for confidential invoices?
+
+## Demo assumptions
+- English-language PDF, PNG and JPG invoices; INR is recognised when shown.
+- Text-based PDFs are read directly; scanned pages use local Tesseract OCR.
+- Regex extraction is a transparent baseline, not a guarantee of correctness.
+- Duplicate matching uses normalised vendor name + invoice number in the local demo database.
+- Missing PO is Medium risk pending comparison with the real PO register.
+- A duplicate, missing critical field or arithmetic mismatch is High risk.
+- The application is decision support only; it never authorises or sends payment.
+- SQLite is for a local demonstration, not a production deployment.
+
