@@ -1,43 +1,235 @@
-# The Invoice That Almost Got Paid: SmartInvoice Verify
+# SmartInvoice Verify
+### The Invoice That Almost Got Paid
 
-## The problem, in my words
-Accounts clerks need to check invoices before approval. Manual checking can miss missing fields, inconsistent totals and repeated invoices. This tool extracts invoice information and highlights issues for a person to review.
+## 1. Project Overview
 
-## Questions I asked (and the answers), and questions I'd still ask
-See [Questions and Assumptions](docs/QUESTIONS_AND_ASSUMPTIONS.md). The main open questions concern the council's supplier/PO source, currencies, approval permissions, retention and security policy.
+SmartInvoice Verify is a document-processing and invoice-verification application built using Python and Streamlit.
 
-## Assumptions I made
-The demo supports English PDF and image invoices. It uses local OCR and transparent validation rules. A missing PO is sent for human review because a real PO register has not been supplied.
+It helps accounts and procurement teams review invoices before payment by extracting invoice information, checking financial details, identifying possible duplicate invoices and highlighting potential risks.
 
-## What I built and how to run it
-- Streamlit upload and review interface.
-- PDF text extraction and local Tesseract OCR for scanned documents.
-- Rule-based extraction, required-field and arithmetic checks.
-- Duplicate detection using previously saved vendor + invoice number.
-- Low / Medium / High risk guidance and local SQLite history.
+The application supports human review so that uncertain or potentially problematic invoices can be examined before a decision is recorded.
 
-### Setup (Windows / PyCharm)
-1. Install Python 3.10 or newer.
-2. Install Tesseract OCR and note its executable path.
-3. Open this folder in PyCharm and create a virtual environment.
-4. In the terminal run `pip install -r requirements.txt`.
-5. If Tesseract is not detected, set `TESSERACT_CMD` to the full path of `tesseract.exe`, or edit the fallback path in `modules/ocr_engine.py`.
-6. Run `streamlit run app.py`.
+## 2. Problem Statement
 
-### Tests
-Run `python -m unittest discover -s tests -v`. Add your observed outcomes to [Verification Log](docs/VERIFICATION_LOG.md).
+Invoice verification is often a manual process. Accounts teams may need to compare invoice details, check purchase-order references, verify amounts and identify duplicate submissions.
 
-## How I checked it works
-Use the six sample invoices in `sample_invoices/`. Compare every extracted field with the original file. The verification log starts as Pending; update it only after running the tests yourself.
+Manual checking can lead to:
+- Duplicate invoices being processed.
+- Incorrect or missing invoice information.
+- Mismatches between subtotal, tax and grand total.
+- Missing purchase-order references.
+- Delays in reviewing invoices that need attention.
 
-## How I used AI tools
-AI assistance was used for planning the project structure, drafting implementation ideas, identifying edge cases and reviewing code. I inspected and adapted the code and must verify its behaviour against the sample invoices. AI-generated extraction is not treated as authoritative.
+SmartInvoice Verify aims to make these checks easier through document extraction and rule-based verification.
 
-## What I'd do next with more time
-Connect an authorised supplier and PO register, improve field-level confidence and layout-aware extraction, add user authentication and role-based approvals, encrypt stored data, add audit trails and retention controls, and conduct security testing.
+## 3. Proposed Solution
 
-## Demo
-Add your 3–5 minute screen-recording link here after recording.
+The application provides a workflow for uploading an invoice, extracting information, validating the extracted fields and presenting potential issues to a reviewer.
 
-## Important limitations
-This is a local demonstration, not a production payment system. OCR and regex extraction can be wrong. SQLite is not hardened for confidential council records. Do not upload real sensitive invoices to a public demo. A human must verify the source document before approval.
+Its main capabilities include:
+
+- Invoice PDF and image upload.
+- OCR and digital PDF text extraction.
+- Extraction of vendor, invoice number, dates, PO number and financial details.
+- Required-field validation.
+- Subtotal, tax and grand-total checks.
+- Duplicate invoice identification using saved invoice records.
+- Low, Medium and High risk classification.
+- Human review with Approve, Reject and Needs clarification decisions.
+- Verification history and audit trail.
+- CSV, Excel and PDF report export options.
+
+## 4. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming language | Python 3.12 |
+| User interface | Streamlit |
+| Document processing | PyMuPDF / PDF text extraction |
+| OCR | Tesseract OCR |
+| Data processing | Pandas |
+| Database | SQLite |
+| Validation | Python rule-based checks |
+| Reports | CSV, Excel and PDF export functionality |
+
+## 5. Application Workflow
+
+1. The user uploads an invoice in PDF or supported image format.
+2. The application extracts available document text.
+3. Invoice fields such as vendor, invoice number, dates and amounts are identified.
+4. Validation rules check required fields and financial calculations.
+5. Duplicate detection checks available saved invoice records.
+6. The risk engine assigns a Low, Medium or High risk level based on configured rules.
+7. The invoice is presented for human review when required.
+8. Review decisions and available activity details are recorded.
+9. Reports can be generated for reviewing invoice records.
+
+## 6. Application Modules
+
+### Dashboard
+Displays invoice statistics, total invoice value, pending reviews, high-risk invoices, risk distribution and invoice activity.
+
+### Smart Document Extraction
+Allows users to upload PDF or image invoices and view extracted invoice details, financial information, validation results and original OCR text.
+
+### Risk Analysis
+Displays historical risk distribution and invoice-level verification issues.
+
+### Duplicate Detection
+Allows users to search saved invoice records using vendor, invoice number, PO number or filename and filter by risk level.
+
+### Invoice Review
+Provides a human review workspace with invoice details, financial information, verification issues, reviewer name, comments and decision options.
+
+### Audit Trail
+Displays recorded invoice activities, affected invoices and activity types. It also provides an audit CSV download option.
+
+### Reports
+Displays invoice reporting statistics, filters invoice records by risk level and provides CSV, Excel and PDF export options.
+
+## 7. Project Structure
+
+The main project files are organised into application, module, database, documentation and test folders.
+
+```text
+SmartInvoice_Verify/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── modules/
+│   ├── ocr_engine.py
+│   ├── invoice_extractor.py
+│   ├── validator.py
+│   ├── duplicate_detector.py
+│   ├── risk_engine.py
+│   ├── reporting.py
+│   └── storage.py
+│
+├── database/
+│   └── db.py
+│
+├── pages/
+│   ├── upload_documents.py
+│   └── varification_history.py
+│
+├── docs/
+│   ├── QUESTIONS_AND_ASSUMPTIONS.md
+│   └── VERIFICATION_LOG.md
+│
+└── tests/
+    ├── test_extractor.py
+    ├── test_invoice_logic.py
+    ├── test_risk_engine.py
+    └── test_validator.py
+```
+
+*This is a simplified overview. Keep the actual filenames and folders in your repository as they currently exist.*
+
+## 8. How to Run the Application
+
+### Prerequisites
+- Python 3.12 or a compatible Python version.
+- Tesseract OCR installed for scanned-document OCR.
+- Required Python packages.
+
+### Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sreevidya5/SmartInvoice-Verify.git
+```
+
+Open the project folder:
+
+```bash
+cd SmartInvoice-Verify
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+If Tesseract is not detected, configure the Tesseract executable path in the OCR module:
+
+```text
+C:\Program Files\Tesseract-OCR\tesseract.exe
+```
+
+Run the application:
+
+```bash
+streamlit run app.py
+```
+
+Open the local address displayed in the terminal, usually:
+
+```text
+http://localhost:8501
+```
+
+## 9. Testing and Verification
+
+The application was manually demonstrated using sample invoice documents.
+
+The recorded demonstration covers:
+- Invoice upload and extraction.
+- Required-field and financial validation.
+- Duplicate detection.
+- Risk classification.
+- Human review decisions.
+- Audit trail.
+- Report generation and export.
+
+Some extraction limitations were observed, particularly with line-item recognition. The actual functional test observations and automated test results are documented separately.
+
+See [Verification Log](docs/VERIFICATION_LOG.md).
+
+## 10. Questions and Assumptions
+
+The project uses assumptions because a live supplier database, purchase-order register and organisation-specific approval policies were not provided.
+
+See [Questions and Assumptions](docs/QUESTIONS_AND_ASSUMPTIONS.md).
+
+## 11. Use of AI Tools
+
+AI tools were used to assist with planning, exploring implementation approaches, debugging and improving documentation.
+
+The generated suggestions were reviewed and adapted during development. Application behaviour was checked through manual demonstrations, and further automated testing is required.
+
+## 12. Current Limitations
+
+- OCR and field extraction may not work perfectly with every invoice layout.
+- Line-item extraction may be incomplete or require manual correction.
+- Incorrectly extracted vendor, date or tax information must be checked against the original document.
+- Duplicate detection depends on the invoice records available in the local database.
+- No live supplier or purchase-order database is connected.
+- Risk levels are rule-based indicators, not proof of fraud.
+- The demonstrated application runs locally and is not a deployed production payment system.
+- Independent security certification and production security testing have not been completed.
+
+## 13. Future Improvements
+
+- Improve OCR and layout-aware invoice extraction.
+- Improve line-item, date and tax recognition.
+- Connect an authorised supplier and purchase-order database.
+- Add user authentication and role-based access.
+- Improve audit and document-retention controls.
+- Expand automated testing and security testing.
+- Improve reviewer workflows and exception handling.
+
+## 14. Demonstration
+
+The demonstration video shows the application's dashboard, document extraction, verification checklist, risk analysis, duplicate detection, human review, audit trail and reporting features.
+
+**Demo video:** [Watch SmartInvoice Verify Demo Video](https://drive.google.com/file/d/1JouUqi711SyJUqQZEWtE5iezpayGGbBD/view?usp=sharing)
+
+## 15. Important Notice
+
+SmartInvoice Verify is a demonstration application designed to assist invoice verification. It does not independently authorise payments or prove fraudulent activity. All extracted information and risk warnings must be checked by a responsible human reviewer before an invoice is approved.
